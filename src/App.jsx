@@ -1,27 +1,43 @@
+import React, { useState } from 'react';
 import './App.css';
+
+function ImageUploadPreview() {
+  const [preview, setPreview] = useState(null);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+      const imageURL = URL.createObjectURL(file);
+      setPreview(imageURL);
+    } else {
+      setPreview(null);
+    }
+  };
+
+  return (
+    <div>
+      <input type="file" accept="image/*" onChange={handleFileChange} style={{ width: '300px', marginTop: '20px', border: '0px', borderRadius: '8px', backgroundColor: '#4285f4' }}/>
+
+      {preview && (
+        <img
+          src={preview}
+          alt="Preview"
+          style={{ width: '300px', marginTop: '20px' }}
+        />
+      )}
+    </div>
+  );
+}
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
+      <div>
+        <img src="/logo.png" className="logo" alt="Logo" />
+      </div>
+      <ImageUploadPreview />
+      <h4>&copy; 2025 SniffGo</h4>
     </div>
   );
 }
